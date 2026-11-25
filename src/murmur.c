@@ -4,6 +4,7 @@
 // text2vec::hash_vectorizer() so that the output is identical.
 
 #include "murmur.h"
+#include <limits.h>
 #include <string.h>
 
 #define HASH_SEED 3120602769U
@@ -66,13 +67,28 @@ uint32_t murmur3_x86_32(const char* data, size_t len, uint32_t seed) {
 // document (i) and column (j) indices and the +1/-1 value (x), one entry per
 // token occurrence. Duplicates are summed on the R side.
 SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
+  if (TYPEOF(tokens) != VECSXP) {
+    Rf_error("`tokens` must be a list.");
+  }
   const R_xlen_t n_docs = Rf_xlength(tokens);
-  const uint32_t n_buckets = (uint32_t) Rf_asInteger(n);
+  const int n_int = Rf_asInteger(n);
+  if (n_int == NA_INTEGER || n_int <= 0) {
+    Rf_error("`n` must be a positive integer.");
+  }
+  const uint32_t n_buckets = (uint32_t) n_int;
   const int use_sign = Rf_asLogical(signed_hash);
+
+  if (n_docs > INT_MAX) {
+    Rf_error("Too many documents to hash.");
+  }
 
   R_xlen_t total = 0;
   for (R_xlen_t d = 0; d < n_docs; ++d) {
-    total += Rf_xlength(VECTOR_ELT(tokens, d));
+    SEXP doc = VECTOR_ELT(tokens, d);
+    if (TYPEOF(doc) != STRSXP) {
+      Rf_error("Every element of `tokens` must be a character vector.");
+    }
+    total += Rf_xlength(doc);
   }
 
   SEXP out = PROTECT(Rf_allocVector(VECSXP, 3));

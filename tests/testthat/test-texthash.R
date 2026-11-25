@@ -10,7 +10,6 @@ test_data <- tibble(
 rec <- recipe(~., data = test_data)
 
 test_that("hashing gives double outputs", {
-
   rec <- rec |>
     step_tokenize(text) |>
     step_texthash(text)
@@ -31,7 +30,6 @@ test_that("hashing gives double outputs", {
 })
 
 test_that("hashing output width changes accordingly with num_terms", {
-
   rec <- rec |>
     step_tokenize(text) |>
     step_texthash(text, num_terms = 256) |>
@@ -46,7 +44,6 @@ test_that("hashing output width changes accordingly with num_terms", {
 })
 
 test_that("hashing output width changes accordingly with num_terms", {
-
   signed <- recipe(~., data = test_data) |>
     step_tokenize(all_predictors()) |>
     step_texthash(all_predictors(), num_terms = 2) |>
@@ -66,7 +63,6 @@ test_that("hashing output width changes accordingly with num_terms", {
 })
 
 test_that("check_name() is used", {
-
   dat <- test_data
   dat$texthash_text_0001 <- dat$text
 
@@ -96,7 +92,6 @@ test_that("tunable", {
 })
 
 test_that("bad args", {
-
   expect_snapshot(
     error = TRUE,
     recipe(~., data = mtcars) |>
@@ -118,7 +113,6 @@ test_that("bad args", {
 })
 
 test_that("num_terms = 0 errors cleanly instead of crashing (#314)", {
-
   expect_snapshot(
     error = TRUE,
     recipe(~., data = mtcars) |>
@@ -145,7 +139,6 @@ test_that("signed hashing with sparse = 'yes' works when values cancel to 0 (#28
 })
 
 test_that("sparse = 'yes' works", {
-
   rec <- recipe(~., data = test_data)
 
   dense <- rec |>
@@ -166,7 +159,6 @@ test_that("sparse = 'yes' works", {
 })
 
 test_that("sparse argument is backwards compatible", {
-
   rec <- recipe(~., data = test_data) |>
     step_tokenize(text) |>
     step_texthash(text, sparse = "no") |>
@@ -184,7 +176,6 @@ test_that("sparse argument is backwards compatible", {
 })
 
 test_that(".recipes_toggle_sparse_args works", {
-
   rec <- recipe(~., data = test_data) |>
     step_tokenize(text) |>
     step_texthash(text, sparse = "auto")
@@ -197,7 +188,6 @@ test_that(".recipes_toggle_sparse_args works", {
 # Infrastructure ---------------------------------------------------------------
 
 test_that("bake method errors when needed non-standard role columns are missing", {
-
   tokenized_test_data <- recipe(~text, data = test_data) |>
     step_tokenize(text) |>
     prep() |>
@@ -260,7 +250,6 @@ test_that("empty selection tidy method works", {
 })
 
 test_that("keep_original_cols works", {
-
   new_names <- paste0("texthash_text_", 1:5)
 
   rec <- recipe(~text, data = test_data) |>
@@ -289,7 +278,6 @@ test_that("keep_original_cols works", {
 })
 
 test_that("keep_original_cols - can prep recipes with it missing", {
-
   rec <- recipe(~text, data = test_data) |>
     step_tokenize(text) |>
     step_texthash(text)
@@ -306,7 +294,6 @@ test_that("keep_original_cols - can prep recipes with it missing", {
 })
 
 test_that("printing", {
-
   rec <- rec |>
     step_tokenize(text) |>
     step_texthash(text)
@@ -348,7 +335,6 @@ test_that("0 and 1 rows data work in bake method", {
 })
 
 test_that("unsigned hashing row sums equal the number of tokens (#328)", {
-
   d <- tibble(text = c("a b a c", "b", "c c c a b b"))
 
   for (num_terms in c(1, 4, 64)) {
@@ -364,7 +350,6 @@ test_that("unsigned hashing row sums equal the number of tokens (#328)", {
 })
 
 test_that("identical documents hash to identical rows and unknown tokens still hash (#328)", {
-
   d <- tibble(text = c("a b c", "c b a"))
 
   res <- recipe(~text, data = d) |>

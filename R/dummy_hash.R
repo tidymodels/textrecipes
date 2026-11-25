@@ -198,9 +198,13 @@ prep.step_dummy_hash <- function(x, training, info = NULL, ...) {
 
 # Splits each string on single spaces, keeping empty pieces, as
 # text2vec::space_tokenizer() did. The appended space makes strsplit() keep a
-# trailing empty piece and return "" for "" instead of character(0).
+# trailing empty piece and return "" for "" instead of character(0). Missing
+# values give no tokens.
 split_on_space <- function(x) {
-  strsplit(paste0(x, " "), " ", fixed = TRUE)
+  x <- as.character(x)
+  res <- strsplit(paste0(x, " "), " ", fixed = TRUE)
+  res[is.na(x)] <- list(character())
+  res
 }
 
 #' @export

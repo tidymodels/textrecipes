@@ -94,3 +94,16 @@ test_that("split_on_space() matches the text2vec space tokenizer", {
     stringi::stri_split_fixed(x, " ")
   )
 })
+
+test_that("split_on_space() gives no tokens for missing values", {
+  expect_identical(
+    split_on_space(c("a b", NA)),
+    list(c("a", "b"), character())
+  )
+})
+
+test_that("hashing validates its inputs in C", {
+  expect_snapshot(error = TRUE, list_to_hash(list(1:3), 8, FALSE, "no"))
+  expect_snapshot(error = TRUE, list_to_hash(list(factor("a")), 8, FALSE, "no"))
+  expect_snapshot(error = TRUE, list_to_hash(list("a"), 3e9, FALSE, "no"))
+})

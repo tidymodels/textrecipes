@@ -179,7 +179,6 @@ test_that("bad args", {
 })
 
 test_that("num_terms = 0 errors cleanly instead of crashing (#314)", {
-
   expect_snapshot(
     error = TRUE,
     recipe(~., data = mtcars) |>
@@ -415,7 +414,6 @@ test_that("keep_original_cols - can prep recipes with it missing", {
 })
 
 test_that("printing", {
-
   rec <- recipe(~., data = iris) |>
     step_dummy_hash(Species)
 
@@ -449,7 +447,6 @@ test_that("0 and 1 rows data work in bake method", {
 })
 
 test_that("unsigned dummy hash rows sum to the number of columns hashed (#328)", {
-
   d <- tibble(
     x = factor(c("a", "b", "a", "c")),
     y = factor(c("u", "u", "v", "w"))
