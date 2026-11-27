@@ -107,3 +107,13 @@ test_that("hashing validates its inputs in C", {
   expect_snapshot(error = TRUE, list_to_hash(list(factor("a")), 8, FALSE, "no"))
   expect_snapshot(error = TRUE, list_to_hash(list("a"), 3e9, FALSE, "no"))
 })
+
+test_that("missing tokens are skipped", {
+  res <- list_to_hash(list(NA_character_, c("a", NA)), 8, FALSE, "no")
+  expect_equal(rowSums(res), c(0, 1))
+})
+
+test_that("fractional n is truncated consistently", {
+  res <- list_to_hash(list("a"), 2.5, FALSE, "no")
+  expect_equal(ncol(res), 2)
+})

@@ -201,7 +201,10 @@ prep.step_dummy_hash <- function(x, training, info = NULL, ...) {
 # trailing empty piece and return "" for "" instead of character(0). Missing
 # values give no tokens.
 split_on_space <- function(x) {
-  x <- as.character(x)
+  x <- enc2utf8(as.character(x))
+  if (!all(validUTF8(x) | is.na(x))) {
+    cli::cli_abort("Input contains strings with invalid UTF-8 encoding.")
+  }
   res <- strsplit(paste0(x, " "), " ", fixed = TRUE)
   res[is.na(x)] <- list(character())
   res

@@ -267,7 +267,8 @@ hashing_function <- function(data, labels, signed, n, sparse) {
 
 # Takes a [tokenlist] and calculate the hashed token count matrix
 list_to_hash <- function(x, n, signed, sparse) {
-  hashed <- .Call(ffi_hash_tokens, x, as.integer(n), signed)
+  n <- suppressWarnings(as.integer(n))
+  hashed <- .Call(ffi_hash_tokens, x, n, signed)
 
   # sparseMatrix() sums the entries that share a document and column
   res <- Matrix::sparseMatrix(

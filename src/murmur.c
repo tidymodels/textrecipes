@@ -88,7 +88,16 @@ SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
     if (TYPEOF(doc) != STRSXP) {
       Rf_error("Every element of `tokens` must be a character vector.");
     }
-    total += Rf_xlength(doc);
+    // Missing tokens are skipped, so only count the non-missing ones
+    const R_xlen_t doc_len = Rf_xlength(doc);
+    for (R_xlen_t t = 0; t < doc_len; ++t) {
+      if (STRING_ELT(doc, t) != NA_STRING) {
+        ++total;
+      }
+    }
+  }
+  if (total > INT_MAX) {
+    Rf_error("Too many tokens to hash.");
   }
 
   SEXP out = PROTECT(Rf_allocVector(VECSXP, 3));
@@ -105,6 +114,9 @@ SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
     const R_xlen_t doc_size = Rf_xlength(doc);
 
     for (R_xlen_t t = 0; t < doc_size; ++t) {
+      if (STRING_ELT(doc, t) == NA_STRING) {
+        continue;
+      }
       const char* str = Rf_translateCharUTF8(STRING_ELT(doc, t));
       const size_t len = strlen(str);
 

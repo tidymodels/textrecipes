@@ -19,8 +19,6 @@
     Code
       list_to_hash(list("a"), 3e+09, FALSE, "no")
     Condition
-      Warning in `list_to_hash()`:
-      NAs introduced by coercion to integer range
       Error in `list_to_hash()`:
       ! `n` must be a positive integer.
 
