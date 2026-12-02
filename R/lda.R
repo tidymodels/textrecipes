@@ -258,6 +258,18 @@ required_pkgs.step_lda <- function(x, ...) {
   "textrecipes"
 }
 
+# text2vec::create_dtm() errors on zero documents, so build the dtm from a
+# placeholder document and drop its row to get a 0-row matrix.
+create_dtm_safe <- function(tokens, vectorizer, ...) {
+  if (length(tokens) == 0) {
+    it <- text2vec::itoken(list(""), progress = FALSE)
+    dtm <- suppressWarnings(text2vec::create_dtm(it, vectorizer))
+    return(dtm[0, , drop = FALSE])
+  }
+  it <- text2vec::itoken(tokens, progress = FALSE, ...)
+  text2vec::create_dtm(it, vectorizer)
+}
+
 word_dims <- function(tokens, n = 10, n_iter = 20, lda_model = NULL) {
   it <- text2vec::itoken(tokens, ids = seq_along(tokens))
   v <- text2vec::create_vocabulary(it)
