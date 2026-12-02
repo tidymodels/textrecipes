@@ -489,6 +489,9 @@ test_that("all-NA rows give no tokens with and without collapse", {
 
 test_that("invalid UTF-8 errors in both hashing steps", {
   bad <- rawToChar(as.raw(c(0xff, 0xfe)))
+  # Mark as UTF-8 so it is invalid in every locale. Unmarked, old R versions
+  # treat the bytes as native encoding and convert them to valid UTF-8.
+  Encoding(bad) <- "UTF-8"
   expect_snapshot(error = TRUE, split_on_space(bad))
   expect_snapshot(error = TRUE, list_to_hash(list(bad), 8, TRUE, "no"))
 })
