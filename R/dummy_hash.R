@@ -203,6 +203,9 @@ prep.step_dummy_hash <- function(x, training, info = NULL, ...) {
 split_on_space <- function(x) {
   x <- enc2utf8(as.character(x))
   check_valid_utf8(x)
+  if (length(x) == 0L) {
+    return(list())
+  }
   res <- strsplit(paste0(x, " "), " ", fixed = TRUE)
   res[is.na(x)] <- list(character())
   res
@@ -227,7 +230,7 @@ check_valid_utf8 <- function(x) {
 }
 
 #' @export
-bake.step_dummy_hash <-function(object, new_data, ...) {
+bake.step_dummy_hash <- function(object, new_data, ...) {
   if (length(object$columns) == 0L) {
     # Empty selection
     return(new_data)
