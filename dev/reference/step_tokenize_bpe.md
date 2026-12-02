@@ -166,10 +166,10 @@ tidy(tate_rec, number = 1)
 #> # A tibble: 1 × 2
 #>   terms  id                
 #>   <chr>  <chr>             
-#> 1 medium tokenize_bpe_pP2KR
+#> 1 medium tokenize_bpe_Ppu7E
 tidy(tate_obj, number = 1)
 #> # A tibble: 1 × 2
 #>   terms  id                
 #>   <chr>  <chr>             
-#> 1 medium tokenize_bpe_pP2KR
+#> 1 medium tokenize_bpe_Ppu7E
 ```

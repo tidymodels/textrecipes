@@ -180,12 +180,12 @@ tidy(tate_rec, number = 1)
 #> # A tibble: 1 × 2
 #>   terms  id                          
 #>   <chr>  <chr>                       
-#> 1 medium tokenize_sentencepiece_zbyKX
+#> 1 medium tokenize_sentencepiece_YIpb7
 tidy(tate_obj, number = 1)
 #> # A tibble: 1 × 2
 #>   terms  id                          
 #>   <chr>  <chr>                       
-#> 1 medium tokenize_sentencepiece_zbyKX
+#> 1 medium tokenize_sentencepiece_YIpb7
 
 # Using a pretrained model
 model_dir <- tempfile()
