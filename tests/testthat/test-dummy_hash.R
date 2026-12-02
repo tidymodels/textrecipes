@@ -474,3 +474,25 @@ test_that("unsigned dummy hash rows sum to the number of columns hashed (#328)",
 
   expect_identical(res[1, ], res[3, ])
 })
+
+test_that("all-NA rows give no tokens with and without collapse", {
+  d <- data.frame(x = c("a", NA), y = c("b", NA))
+
+  for (collapse in c(TRUE, FALSE)) {
+    res <- recipe(~., data = d) |>
+      step_dummy_hash(x, y, num_terms = 8, collapse = collapse) |>
+      prep() |>
+      bake(new_data = NULL)
+    expect_true(all(unlist(res[2, ]) == 0))
+  }
+})
+
+test_that("invalid UTF-8 errors in both hashing steps", {
+  bad <- rawToChar(as.raw(c(0xff, 0xfe)))
+  expect_snapshot(error = TRUE, split_on_space(bad))
+  expect_snapshot(error = TRUE, list_to_hash(list(bad), 8, TRUE, "no"))
+})
+
+test_that("list_to_hash() errors on missing `signed`", {
+  expect_error(list_to_hash(list("a"), 8, NA, "no"), "TRUE or FALSE")
+})

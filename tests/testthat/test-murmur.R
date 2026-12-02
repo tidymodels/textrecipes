@@ -113,6 +113,17 @@ test_that("missing tokens are skipped", {
   expect_equal(rowSums(res), c(0, 1))
 })
 
+test_that("latin1 tokens hash the same as their UTF-8 equivalent", {
+  utf8 <- "café"
+  latin1 <- iconv(utf8, from = "UTF-8", to = "latin1")
+  expect_identical(Encoding(latin1), "latin1")
+
+  expect_identical(
+    list_to_hash(list(latin1), 64, TRUE, "no"),
+    list_to_hash(list(utf8), 64, TRUE, "no")
+  )
+})
+
 test_that("fractional n is truncated consistently", {
   res <- list_to_hash(list("a"), 2.5, FALSE, "no")
   expect_equal(ncol(res), 2)

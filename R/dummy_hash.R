@@ -202,16 +202,32 @@ prep.step_dummy_hash <- function(x, training, info = NULL, ...) {
 # values give no tokens.
 split_on_space <- function(x) {
   x <- enc2utf8(as.character(x))
-  if (!all(validUTF8(x) | is.na(x))) {
-    cli::cli_abort("Input contains strings with invalid UTF-8 encoding.")
-  }
+  check_valid_utf8(x)
   res <- strsplit(paste0(x, " "), " ", fixed = TRUE)
   res[is.na(x)] <- list(character())
   res
 }
 
+# Pastes the non-missing values together. A row where every value is missing
+# stays missing, so it gives no tokens, as with `collapse = FALSE`.
+collapse_values <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0L) {
+    return(NA_character_)
+  }
+  paste0(x, collapse = "")
+}
+
+check_valid_utf8 <- function(x) {
+  x <- enc2utf8(as.character(x))
+  if (!all(validUTF8(x) | is.na(x))) {
+    cli::cli_abort("Input contains strings with invalid UTF-8 encoding.")
+  }
+  invisible(x)
+}
+
 #' @export
-bake.step_dummy_hash <- function(object, new_data, ...) {
+bake.step_dummy_hash <-function(object, new_data, ...) {
   if (length(object$columns) == 0L) {
     # Empty selection
     return(new_data)
@@ -230,9 +246,8 @@ bake.step_dummy_hash <- function(object, new_data, ...) {
       new_data |>
       dplyr::rowwise() |>
       dplyr::mutate(
-        !!new_name := paste0(
-          dplyr::c_across(dplyr::all_of(hash_cols)),
-          collapse = ""
+        !!new_name := collapse_values(
+          dplyr::c_across(dplyr::all_of(hash_cols))
         )
       ) |>
       dplyr::ungroup()

@@ -268,6 +268,9 @@ hashing_function <- function(data, labels, signed, n, sparse) {
 # Takes a [tokenlist] and calculate the hashed token count matrix
 list_to_hash <- function(x, n, signed, sparse) {
   n <- suppressWarnings(as.integer(n))
+  if (is.list(x)) {
+    check_valid_utf8(unlist(x, use.names = FALSE))
+  }
   hashed <- .Call(ffi_hash_tokens, x, n, signed)
 
   # sparseMatrix() sums the entries that share a document and column

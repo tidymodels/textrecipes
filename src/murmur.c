@@ -77,6 +77,9 @@ SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
   }
   const uint32_t n_buckets = (uint32_t) n_int;
   const int use_sign = Rf_asLogical(signed_hash);
+  if (use_sign == NA_LOGICAL) {
+    Rf_error("`signed` must be TRUE or FALSE.");
+  }
 
   if (n_docs > INT_MAX) {
     Rf_error("Too many documents to hash.");
@@ -109,6 +112,9 @@ SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
   int* p_x = INTEGER(out_x);
 
   R_xlen_t loc = 0;
+  // Rf_translateCharUTF8() may allocate on R's transient stack, so release it
+  // after each token rather than at the end of the call.
+  const void* vmax = vmaxget();
   for (R_xlen_t d = 0; d < n_docs; ++d) {
     SEXP doc = VECTOR_ELT(tokens, d);
     const R_xlen_t doc_size = Rf_xlength(doc);
@@ -129,6 +135,7 @@ SEXP ffi_hash_tokens(SEXP tokens, SEXP n, SEXP signed_hash) {
       }
       p_x[loc] = value;
       ++loc;
+      vmaxset(vmax);
     }
   }
 
