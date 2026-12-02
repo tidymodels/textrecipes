@@ -129,3 +129,19 @@
       -- Operations 
       * Feature hashing with: Species | Trained
 
+# invalid UTF-8 errors in both hashing steps
+
+    Code
+      split_on_space(bad)
+    Condition
+      Error in `check_valid_utf8()`:
+      ! Input contains strings with invalid UTF-8 encoding.
+
+---
+
+    Code
+      list_to_hash(list(bad), 8, TRUE, "no")
+    Condition
+      Error in `check_valid_utf8()`:
+      ! Input contains strings with invalid UTF-8 encoding.
+

@@ -33,7 +33,8 @@
 #' feature indices. This allows for a low memory representation of the data and
 #' can be very helpful when a qualitative predictor has many levels or is
 #' expected to have new levels during prediction. This implementation is done
-#' using the MurmurHash3 method via [text2vec::hash_vectorizer()].
+#' using the MurmurHash3 method, with the same seeds and results as
+#' [text2vec::hash_vectorizer()].
 #'
 #' The argument `num_terms` controls the number of indices that the hashing
 #' function will map to. This is the tuning parameter for this transformation.
@@ -82,7 +83,7 @@
 #' @seealso [recipes::step_dummy()]
 #' @family Steps for Numeric Variables From Characters
 #'
-#' @examplesIf all(c("modeldata", "text2vec") %in% rownames(installed.packages()))
+#' @examplesIf all(c("modeldata") %in% rownames(installed.packages()))
 #'
 #' library(recipes)
 #' library(modeldata)
@@ -195,6 +196,39 @@ prep.step_dummy_hash <- function(x, training, info = NULL, ...) {
   )
 }
 
+# Splits each string on single spaces, keeping empty pieces, as
+# text2vec::space_tokenizer() did. The appended space makes strsplit() keep a
+# trailing empty piece and return "" for "" instead of character(0). Missing
+# values give no tokens.
+split_on_space <- function(x) {
+  x <- enc2utf8(as.character(x))
+  check_valid_utf8(x)
+  if (length(x) == 0L) {
+    return(list())
+  }
+  res <- strsplit(paste0(x, " "), " ", fixed = TRUE)
+  res[is.na(x)] <- list(character())
+  res
+}
+
+# Pastes the non-missing values together. A row where every value is missing
+# stays missing, so it gives no tokens, as with `collapse = FALSE`.
+collapse_values <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0L) {
+    return(NA_character_)
+  }
+  paste0(x, collapse = "")
+}
+
+check_valid_utf8 <- function(x) {
+  x <- enc2utf8(as.character(x))
+  if (!all(validUTF8(x) | is.na(x))) {
+    cli::cli_abort("Input contains strings with invalid UTF-8 encoding.")
+  }
+  invisible(x)
+}
+
 #' @export
 bake.step_dummy_hash <- function(object, new_data, ...) {
   if (length(object$columns) == 0L) {
@@ -215,9 +249,8 @@ bake.step_dummy_hash <- function(object, new_data, ...) {
       new_data |>
       dplyr::rowwise() |>
       dplyr::mutate(
-        !!new_name := paste0(
-          dplyr::c_across(dplyr::all_of(hash_cols)),
-          collapse = ""
+        !!new_name := collapse_values(
+          dplyr::c_across(dplyr::all_of(hash_cols))
         )
       ) |>
       dplyr::ungroup()
@@ -228,7 +261,7 @@ bake.step_dummy_hash <- function(object, new_data, ...) {
   for (hash_col in hash_cols) {
     tf_text <-
       hashing_function(
-        as.character(new_data[[hash_col]]),
+        split_on_space(as.character(new_data[[hash_col]])),
         paste0(
           object$prefix,
           "_",
@@ -297,7 +330,7 @@ tidy.step_dummy_hash <- function(x, ...) {
 #' @keywords internal
 #' @export
 required_pkgs.step_dummy_hash <- function(x, ...) {
-  c("text2vec", "textrecipes")
+  c("textrecipes")
 }
 
 #' @rdname tunable_textrecipes
