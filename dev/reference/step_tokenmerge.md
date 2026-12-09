@@ -160,12 +160,12 @@ tidy(tate_rec, number = 2)
 #> # A tibble: 2 × 2
 #>   terms  id              
 #>   <chr>  <chr>           
-#> 1 medium tokenmerge_EUYOf
-#> 2 artist tokenmerge_EUYOf
+#> 1 medium tokenmerge_AN4UH
+#> 2 artist tokenmerge_AN4UH
 tidy(tate_obj, number = 2)
 #> # A tibble: 2 × 2
 #>   terms  id              
 #>   <chr>  <chr>           
-#> 1 medium tokenmerge_EUYOf
-#> 2 artist tokenmerge_EUYOf
+#> 1 medium tokenmerge_AN4UH
+#> 2 artist tokenmerge_AN4UH
 ```

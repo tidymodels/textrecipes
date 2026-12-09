@@ -2,6 +2,8 @@
 
 ## textrecipes (development version)
 
+## textrecipes 1.2.1
+
 - [`step_texthash()`](https://textrecipes.tidymodels.org/dev/reference/step_texthash.md)
   and
   [`step_dummy_hash()`](https://textrecipes.tidymodels.org/dev/reference/step_dummy_hash.md)

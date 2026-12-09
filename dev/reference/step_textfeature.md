@@ -377,21 +377,21 @@ tidy(tate_rec, number = 1)
 #> # A tibble: 1 × 3
 #>   terms  functions id               
 #>   <chr>  <chr>     <chr>            
-#> 1 medium NA        textfeature_XhufP
+#> 1 medium NA        textfeature_KJmaj
 tidy(tate_obj, number = 1)
 #> # A tibble: 26 × 3
 #>    terms  functions     id               
 #>    <chr>  <chr>         <chr>            
-#>  1 medium n_words       textfeature_XhufP
-#>  2 medium n_uq_words    textfeature_XhufP
-#>  3 medium n_charS       textfeature_XhufP
-#>  4 medium n_uq_charS    textfeature_XhufP
-#>  5 medium n_digits      textfeature_XhufP
-#>  6 medium n_hashtags    textfeature_XhufP
-#>  7 medium n_uq_hashtags textfeature_XhufP
-#>  8 medium n_mentions    textfeature_XhufP
-#>  9 medium n_uq_mentions textfeature_XhufP
-#> 10 medium n_commas      textfeature_XhufP
+#>  1 medium n_words       textfeature_KJmaj
+#>  2 medium n_uq_words    textfeature_KJmaj
+#>  3 medium n_charS       textfeature_KJmaj
+#>  4 medium n_uq_charS    textfeature_KJmaj
+#>  5 medium n_digits      textfeature_KJmaj
+#>  6 medium n_hashtags    textfeature_KJmaj
+#>  7 medium n_uq_hashtags textfeature_KJmaj
+#>  8 medium n_mentions    textfeature_KJmaj
+#>  9 medium n_uq_mentions textfeature_KJmaj
+#> 10 medium n_commas      textfeature_KJmaj
 #> # ℹ 16 more rows
 
 # Using custom extraction functions
