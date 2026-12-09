@@ -1,5 +1,7 @@
 # textrecipes (development version)
 
+# textrecipes 1.2.1
+
 * `step_texthash()` and `step_dummy_hash()` now do the feature hashing inside textrecipes instead of through text2vec. The results are identical except for missing values, and text2vec is no longer needed for these steps. Missing values give no tokens in both steps, with or without `collapse`, and invalid UTF-8 is an error in both. (#PR)
 
 # textrecipes 1.2.0

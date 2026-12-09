@@ -1,6 +1,6 @@
 ## Release Summary
 
-This is the 22th CRAN release of textrecipes. 
+This package was take off CRAN because I didn't fix a C problem in time. This has now been fixed.
 
 ## R CMD check results
 
