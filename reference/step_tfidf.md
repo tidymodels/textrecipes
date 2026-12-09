@@ -263,21 +263,21 @@ tidy(tate_rec, number = 2)
 #> # A tibble: 1 × 4
 #>   terms  token weight id         
 #>   <chr>  <chr>  <dbl> <chr>      
-#> 1 medium NA        NA tfidf_0hJTy
+#> 1 medium NA        NA tfidf_S9YEE
 tidy(tate_obj, number = 2)
 #> # A tibble: 952 × 4
 #>    terms  token weight id         
 #>    <chr>  <chr>  <dbl> <chr>      
-#>  1 medium 1       7.26 tfidf_0hJTy
-#>  2 medium 10      7.26 tfidf_0hJTy
-#>  3 medium 100     7.26 tfidf_0hJTy
-#>  4 medium 11      7.67 tfidf_0hJTy
-#>  5 medium 12      7.67 tfidf_0hJTy
-#>  6 medium 13      8.36 tfidf_0hJTy
-#>  7 medium 133     8.36 tfidf_0hJTy
-#>  8 medium 14      6.75 tfidf_0hJTy
-#>  9 medium 15      6.57 tfidf_0hJTy
-#> 10 medium 151     8.36 tfidf_0hJTy
+#>  1 medium 1       7.26 tfidf_S9YEE
+#>  2 medium 10      7.26 tfidf_S9YEE
+#>  3 medium 100     7.26 tfidf_S9YEE
+#>  4 medium 11      7.67 tfidf_S9YEE
+#>  5 medium 12      7.67 tfidf_S9YEE
+#>  6 medium 13      8.36 tfidf_S9YEE
+#>  7 medium 133     8.36 tfidf_S9YEE
+#>  8 medium 14      6.75 tfidf_S9YEE
+#>  9 medium 15      6.57 tfidf_S9YEE
+#> 10 medium 151     8.36 tfidf_S9YEE
 #> # ℹ 942 more rows
 # }
 ```

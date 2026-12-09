@@ -249,11 +249,11 @@ tidy(tate_rec, number = 2)
 #> # A tibble: 1 × 3
 #>   terms  value id      
 #>   <chr>  <chr> <chr>   
-#> 1 medium NA    tf_wjcKo
+#> 1 medium NA    tf_2zABl
 tidy(tate_obj, number = 2)
 #> # A tibble: 1 × 3
 #>   terms  value     id      
 #>   <chr>  <chr>     <chr>   
-#> 1 medium raw count tf_wjcKo
+#> 1 medium raw count tf_2zABl
 # }
 ```

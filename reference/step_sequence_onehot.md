@@ -203,20 +203,20 @@ tidy(tate_rec, number = 3)
 #> # A tibble: 1 × 4
 #>   terms  vocabulary token id                   
 #>   <chr>  <chr>      <int> <chr>                
-#> 1 medium NA            NA sequence_onehot_ZgE3N
+#> 1 medium NA            NA sequence_onehot_5woYl
 tidy(tate_obj, number = 3)
 #> # A tibble: 100 × 4
 #>    terms  vocabulary token     id                   
 #>    <chr>       <int> <chr>     <chr>                
-#>  1 medium          1 16        sequence_onehot_ZgE3N
-#>  2 medium          2 2         sequence_onehot_ZgE3N
-#>  3 medium          3 3         sequence_onehot_ZgE3N
-#>  4 medium          4 35        sequence_onehot_ZgE3N
-#>  5 medium          5 4         sequence_onehot_ZgE3N
-#>  6 medium          6 5         sequence_onehot_ZgE3N
-#>  7 medium          7 6         sequence_onehot_ZgE3N
-#>  8 medium          8 8         sequence_onehot_ZgE3N
-#>  9 medium          9 acrylic   sequence_onehot_ZgE3N
-#> 10 medium         10 aluminium sequence_onehot_ZgE3N
+#>  1 medium          1 16        sequence_onehot_5woYl
+#>  2 medium          2 2         sequence_onehot_5woYl
+#>  3 medium          3 3         sequence_onehot_5woYl
+#>  4 medium          4 35        sequence_onehot_5woYl
+#>  5 medium          5 4         sequence_onehot_5woYl
+#>  6 medium          6 5         sequence_onehot_5woYl
+#>  7 medium          7 6         sequence_onehot_5woYl
+#>  8 medium          8 8         sequence_onehot_5woYl
+#>  9 medium          9 acrylic   sequence_onehot_5woYl
+#> 10 medium         10 aluminium sequence_onehot_5woYl
 #> # ℹ 90 more rows
 ```

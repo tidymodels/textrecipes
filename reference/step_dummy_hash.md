@@ -118,7 +118,8 @@ a hashing function over the values of the factor levels and using the
 hash values as feature indices. This allows for a low memory
 representation of the data and can be very helpful when a qualitative
 predictor has many levels or is expected to have new levels during
-prediction. This implementation is done using the MurmurHash3 method via
+prediction. This implementation is done using the MurmurHash3 method,
+with the same seeds and results as
 [`text2vec::hash_vectorizer()`](https://rdrr.io/pkg/text2vec/man/vectorizers.html).
 
 The argument `num_terms` controls the number of indices that the hashing

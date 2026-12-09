@@ -15,15 +15,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/tidymodels/textrecipes/blob/v1.2.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/tidymodels/textrecipes/blob/v1.2.1/DESCRIPTION)
 
 Hvitfeldt E (2026). *textrecipes: Extra 'Recipes' for Text Processing*.
-R package version 1.2.0, <https://github.com/tidymodels/textrecipes>.
+R package version 1.2.1, <https://github.com/tidymodels/textrecipes>.
 
     @Manual{,
       title = {textrecipes: Extra 'Recipes' for Text Processing},
       author = {Emil Hvitfeldt},
       year = {2026},
-      note = {R package version 1.2.0},
+      note = {R package version 1.2.1},
       url = {https://github.com/tidymodels/textrecipes},
     }
