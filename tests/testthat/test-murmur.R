@@ -65,6 +65,10 @@ test_that("hashing handles documents without tokens", {
 
 test_that("hashing matches text2vec::hash_vectorizer()", {
   skip_if_not_installed("text2vec")
+  # text2vec hashes through digest's pmurhash.c, which has signed shift
+  # overflow on non-ASCII input (flagged by UBSan on CRAN). The known-output
+  # tests above cover the same behavior.
+  skip_on_cran()
 
   for (signed in c(FALSE, TRUE)) {
     for (n in c(8, 100, 1024)) {
